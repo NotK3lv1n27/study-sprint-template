@@ -338,20 +338,20 @@
       </ol>
       <p>The answer must exactly match one of the choices. A wrong format is rejected with a message telling you which question to fix.</p>
     </div>
-    <p><strong>Subject codes:</strong> ACC2023 · ACC2033 · AIS2043 · FIN1033 · MPU2222 · STA2023</p>
+    <p><strong>Subject codes:</strong> MATH101 · BIO101 · CHEM101 · HIST101 · PSY101 · CS101</p>
 
     <details>
       <summary>Show the format &amp; LLM prompt</summary>
       <pre class="example">[
   {
-    "subject": "ACC2023",
-    "chapter": "Chapter 3",
-    "question": "Which method spreads depreciation evenly?",
-    "choices": ["Straight-line", "Reducing balance", "Units of production", "Sum-of-years"],
-    "answer": "Straight-line",
-    "explanation": "Straight-line depreciation charges the same amount each year.",
+    "subject": "MATH101",
+    "chapter": "Chapter 1",
+    "question": "What is 15% of 200?",
+    "choices": ["20", "25", "30", "35"],
+    "answer": "30",
+    "explanation": "15% of 200 is 0.15 × 200 = 30.",
     "detail": "Optional: extra context that explains why the answer is correct or how to apply it.",
-    "formula": "Annual depreciation = (cost − residual value) ÷ useful life"
+    "formula": "Part = rate × whole"
   }
 ]</pre>
       <div class="modal-actions">
@@ -388,12 +388,12 @@
 /* Subjects                                                            */
 /* ------------------------------------------------------------------ */
 const SUBJECTS = {
-  ACC2023: { name: "Financial Accounting I", emoji: "📘", color: "#1cb0f6" },
-  ACC2033: { name: "Accountant in Business", emoji: "💼", color: "#ce82ff" },
-  AIS2043: { name: "Computer Application in Accounting", emoji: "💻", color: "#2b70c9" },
-  FIN1033: { name: "Business Finance", emoji: "💰", color: "#ffc800" },
-  MPU2222: { name: "Interpersonal Communication", emoji: "🗣️", color: "#ff9600" },
-  STA2023: { name: "Statistics", emoji: "📊", color: "#58cc02" }
+  MATH101: { name: "Mathematics", emoji: "📐", color: "#1cb0f6" },
+  BIO101: { name: "Biology", emoji: "🧬", color: "#ce82ff" },
+  CHEM101: { name: "Chemistry", emoji: "🧪", color: "#2b70c9" },
+  HIST101: { name: "History", emoji: "🏛️", color: "#ffc800" },
+  PSY101: { name: "Psychology", emoji: "🧠", color: "#ff9600" },
+  CS101: { name: "Computer Science", emoji: "💻", color: "#58cc02" }
 };
 
 const EXAM_TIPS = {};
@@ -941,12 +941,12 @@ function showSummary() {
 /* ------------------------------------------------------------------ */
 /* Import                                                              */
 /* ------------------------------------------------------------------ */
-const LLM_PROMPT = `You are creating study questions for a Duolingo-style quiz app.
+const LLM_PROMPT = `You are creating study questions for a friendly quiz app.
 Return ONLY valid JSON (no markdown, no commentary) as an array of question objects.
 Each object must use this schema:
 {
-  "subject": "ACC2023",
-  "chapter": "Chapter 3",
+  "subject": "MATH101",
+  "chapter": "Chapter 1",
   "question": "Question text?",
   "choices": ["A", "B", "C", "D"],
   "answer": "A",
@@ -956,7 +956,7 @@ Each object must use this schema:
   "hint": "Optional one-line hint for a theory question. Do not give away the answer."
 }
 Rules:
-- subject must be one of: ACC2023, ACC2033, AIS2043, FIN1033, MPU2222, STA2023.
+- subject must be one of: MATH101, BIO101, CHEM101, HIST101, PSY101, CS101.
 - Every question must be multiple choice with exactly 4 choices.
 - "answer" must exactly match one of the choices.
 - Mix definitions, calculations, and short scenario questions.
@@ -1126,14 +1126,14 @@ document.getElementById("copyPromptBtn").addEventListener("click", async () => {
 document.getElementById("exampleBtn").addEventListener("click", () => {
   document.getElementById("importText").value = JSON.stringify([
     {
-      subject: "ACC2023",
-      chapter: "Chapter 3",
-      question: "Which method spreads depreciation evenly?",
-      choices: ["Straight-line", "Reducing balance", "Units of production", "Sum-of-years"],
-      answer: "Straight-line",
-      explanation: "Straight-line depreciation charges the same amount each year.",
-      detail: "Annual depreciation = (cost − residual value) ÷ useful life.",
-      formula: "Annual depreciation = (cost − residual value) ÷ useful life"
+      subject: "MATH101",
+      chapter: "Chapter 1",
+      question: "What is 15% of 200?",
+      choices: ["20", "25", "30", "35"],
+      answer: "30",
+      explanation: "15% of 200 is 0.15 × 200 = 30.",
+      detail: "Convert the percentage to a decimal, then multiply.",
+      formula: "Part = rate × whole"
     }
   ], null, 2);
   document.getElementById("importText").focus();

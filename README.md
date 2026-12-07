@@ -1,6 +1,6 @@
 # Study Sprint Template
 
-A single-file, Duolingo-style study quiz app. No build step, no server, no dependencies.
+A single-file, game-style study quiz app. No build step, no server, no dependencies.
 
 ## What is included
 
@@ -24,12 +24,12 @@ Each question needs:
 
 ```json
 {
-  "subject": "ACC2023",
-  "chapter": "Chapter 3",
-  "question": "Which method spreads depreciation evenly?",
-  "choices": ["Straight-line", "Reducing balance", "Units of production", "Sum-of-years"],
-  "answer": "Straight-line",
-  "explanation": "Straight-line depreciation charges the same amount each year.",
+  "subject": "MATH101",
+  "chapter": "Chapter 1",
+  "question": "What is 15% of 200?",
+  "choices": ["20", "25", "30", "35"],
+  "answer": "30",
+  "explanation": "15% of 200 is 0.15 × 200 = 30.",
   "detail": "Optional extra context shown behind the More context button.",
   "formula": "Optional formula shown by the hint button.",
   "hint": "Optional hint for theory questions."
@@ -42,7 +42,7 @@ Each question needs:
 
 Edit these constants near the top of the script:
 
-- `SUBJECTS` — subject codes, names, emoji and colours
+- `SUBJECTS` — subject codes, names, emoji and colours (defaults are generic placeholders: MATH101, BIO101, CHEM101, HIST101, PSY101, CS101)
 - `LLM_PROMPT` — the prompt copied by the import modal
 - `FORMULA_RULES` — optional formula matching rules (empty by default)
 - `GENERIC_HINTS` — optional fallback hints (empty by default)
